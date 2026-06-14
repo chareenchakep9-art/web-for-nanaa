@@ -264,9 +264,23 @@
         }
 
         /* Container untuk musik background yang tersembunyi */
-        #hidden-bgm { display: none; }
-    </style>
-</head>
+/* TAMBAHAN BARU DI SINI */
+    .kado-wrapper { 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        justify-content: center; 
+        width: 100%; 
+    }
+    
+    @keyframes fadeIn { 
+        from { opacity: 0; transform: translateY(20px); } 
+        to { opacity: 1; transform: translateY(0); } 
+    }
+    .fade-in-animasi { 
+        animation: fadeIn 2s ease-out forwards; 
+    }
+</style> ```
 <body>
 
 <!-- BGM DARI FILE MP3 -->
@@ -310,7 +324,9 @@
     </div>
 
     <!-- SCREEN 3: KADO & CINCIN -->
-    <div id="screen-3" class="screen">
+<div id="screen-3" class="screen">
+    <div style="display:flex; flex-direction:column; align-items:center;">
+        
         <h1 class="dashboard-title" style="font-size: 1.8rem;" id="judul-akhir">One More Thing.</h1>
         
         <div class="kado-container" id="kado" onclick="bukaKado()">
@@ -324,7 +340,34 @@
             </div>
         </div>
         <p class="klik-petunjuk" id="petunjuk-kado">Tap to open</p>
+        
+        <div id="love-btn" onclick="tampilkanSurat()" style="cursor:pointer; font-size:50px; opacity:0; transition:2s; margin-top:20px;">❤️</div>
     </div>
+</div>
+
+<!-- SCREEN 4: SURAT -->
+<div id="screen-4" class="screen" style="padding:40px; background:#050000; overflow-y:auto; text-align:center;">
+    <!-- Div isi-surat ini target dari animasi fade-in -->
+    <div id="isi-surat" style="opacity:0;">
+        <h2 style="color:#ff3333; margin-bottom:20px; font-family:'Playfair Display';">To My Nana,</h2>
+        
+        <!-- MULAI EDIT TEKS PANJANG LO DI SINI -->
+        <div style="color:#eee; line-height:1.8; font-size:1.1rem; max-width:500px; margin:0 auto; text-align:left;">
+            <p style="margin-bottom:15px;">
+                Halooow, aku ga ada surat tapi aku ada ini.Jadi suratnya disini aja yaaaa, kamu suka ga sama cincinnya? Itu aku sengaja milih yang bentuk kucing. Soalnya kan kamu suka kucing, sempat suka sama model lainnya tapi lucu yang kucing sihhh.Btw itu cincin couple lohhh. Aku juga make kokkk, cincinnya bisa di atur besar kecilnya. jadi amann hehehee^^
+            </p>
+            <p style="margin-bottom:15px;">
+                Terus itu ku kasih mini Any, soalnya ak udah ada Lunar sama MuvMuv wehehe. Ihh ngetik apa lagi yaa. Oh yaa, ini aku web nya bikin sendiri lohh,dari semalam sampe jam 1, terus pagi masih aku rombak. Ga sih, aslinya minta gemini buat bikinin kode nya, tapi aku yang edit sendiri sampe pusinggg-_ tapii seruuu, soalnya buat kamu hehehe. Sayang banget sama kamuuuu,oh ya kalau lagi ga mau makai cincin, mending jadiin kalung. Soalnya aku gitu kalo lagi males pakai cincin, biar aman juga°^°. Kamu harus terus sayang akuu, soalnya ak sayang kamuuu. Udah itu aja dehh, I Love Youuuu More Moreeee:^
+            </p>
+            <p style="margin-bottom:15px;">
+                Babaiiiiii, yuk balik chat wlowlowlooo
+            </p>
+        </div>
+        <!-- AKHIR EDIT TEKS -->
+
+        <button class="btn-next" style="margin-top:40px;" onclick="location.reload()">RESTART</button>
+    </div>
+</div>
 
     <!-- MODAL COMPONENTS -->
     <div id="modal-kamera" class="modal">
@@ -354,7 +397,7 @@
             <h2 class="surat-header">To You,</h2>
             <p class="surat-teks">
                 HAII SAYANGG.<br><br>
-                Thank you for being my anchor. Kamu suka ga sama bunga nya? jangan buka dulu yaaa, sabarr. masih ada step lanjutnya...aku sayang kamu BANGET BANGETTTT!!!!!.<br><br>
+                Thank you for being my anchor. Kamu suka ga sama bunga nya? jangan buka dulu yaaa, sabarr. masih ada step lanjutnya, ku kasih clue yaaa nanti pencet proceed, kalau udah puas liat foto pencet lagi, Teruss nanti ada kado kamu pencet, ikuti intruksi text diatas kado. ada tulisan Open Your Box, itu kamu boleh buka yang di bawah bunga ituu, abis itu nanti pencet Love okayyy?? Jangan sampai salah yaaaa ...aku sayang kamu BANGET BANGETTTT!!!!!.<br><br>
                 Stay with me, let's conquer everything together.
             </p>
         </div>
@@ -400,19 +443,27 @@
         }
 
         // --- Logika Kado ---
-        function bukaKado() {
-            const kado = document.getElementById('kado');
-            if(!kado.classList.contains('open')) {
-                kado.classList.add('open');
-                
-                document.getElementById('petunjuk-kado').innerText = "I Love You.";
-                document.getElementById('judul-akhir').innerText = "Lets Open Your Box";
-                
-                for(let i=0; i<20; i++) {
-                    setTimeout(bikinPartikel, i * 80);
-                }
-            }
-        }
+function bukaKado() {
+    const kado = document.getElementById('kado');
+    if(!kado.classList.contains('open')) {
+        kado.classList.add('open');
+        
+        // Tambahkan ini buat munculin love-btn
+        document.getElementById('love-btn').style.opacity = "1";
+        
+        document.getElementById('petunjuk-kado').innerText = "I Love You.";
+        document.getElementById('judul-akhir').innerText = "Lets Open Your Box";
+        
+        // ... kode partikel lo ...
+    }
+}
+
+function tampilkanSurat() {
+    gantiScreen(4); // Pindah ke layar surat
+    setTimeout(() => {
+        document.getElementById('isi-surat').classList.add('fade-in-animasi');
+    }, 500);
+}
 
         function bikinPartikel() {
             const particle = document.createElement('div');
